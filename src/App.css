@@ -1,0 +1,103 @@
+/* App.css: all the styles for the app */
+
+/* Simple, readable font for the whole page; remove the browser's default margin */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #222;
+}
+
+/* ----- HEADER ----- */
+/* Dark blue band across the top with white text */
+.header {
+  background-color: #1f3a5f;
+  color: white;
+  padding: 20px;
+}
+
+/* Remove the default space under the title so title and subtitle sit together */
+.header h1 {
+  margin: 0;
+}
+
+/* Space between the two nav buttons */
+.header button {
+  margin-right: 10px;
+  padding: 6px 12px;
+}
+
+/* ----- MAIN ----- */
+/* Limit the width so lines are not too long on big screens,
+   and center the content with auto left/right margins */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ----- FILTERS ----- */
+/* Flexbox puts the four filters side by side.
+   flex-wrap lets them move to a new line on narrow screens.
+   gap adds space between them. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* ----- STATE SUMMARY ----- */
+/* Light gray box around the state totals */
+.stats {
+  background-color: #f2f2f2;
+  padding: 10px 20px;
+  margin-bottom: 20px;
+}
+
+/* ----- COUNTY LIST ----- */
+/* Remove the default numbers of <ol>, since each row shows its own rank */
+.county-list {
+  list-style: none;
+  padding: 0;
+}
+
+/* Grid with 4 columns: name, units, share, value.
+   1fr means "one equal share of the free space", so the name column
+   is twice as wide as the others (2fr). */
+.county-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+/* The bar spans all 4 columns (from line 1 to the last line, -1) */
+.bar-track {
+  grid-column: 1 / -1;
+  background-color: #e5e5e5;
+  height: 8px;
+}
+
+/* The filled part of the bar; its width comes from the component */
+.bar-fill {
+  background-color: #2e8b57;
+  height: 100%;
+}
+
+/* ----- MESSAGES ----- */
+/* The loading / error / empty message: gray and centered */
+.status-message {
+  color: #555;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ----- FOOTER ----- */
+.footer {
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+  padding: 20px;
+  border-top: 1px solid #ddd;
+}
