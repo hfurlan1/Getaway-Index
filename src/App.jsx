@@ -8,6 +8,7 @@ import StateFilter from './components/StateFilter'
 import YearFilter from './components/YearFilter'
 import PriceFilter from './components/PriceFilter'
 import SearchBar from './components/SearchBar'
+import SortSelect from './components/SortSelect'
 import StatsSummary from './components/StatsSummary'
 import CountyList from './components/CountyList'
 import StatusMessage from './components/StatusMessage'
@@ -20,6 +21,7 @@ function App() {
   const [selectedState, setSelectedState] = useState('Florida') // the state in the dropdown
   const [maxPrice, setMaxPrice] = useState('') // price limit as text; '' means no limit
   const [search, setSearch] = useState('') // what the user typed inn the search box
+  const [sortBy, setSortBy] = useState('share') // how to rank: 'share' or 'value'
   const [counties, setCounties] = useState([]) // the list of counties for that year
   const [loading, setLoading] = useState(true) // true while the file is being loaded
   const [error, setError] = useState('') // an error message if loading fails
@@ -108,12 +110,17 @@ function App() {
     return matchesSearch && matchesPrice
   })
 
-  // 6. RANK BY SEASONAL SHARE (highest first)
-  // sort() compares 2 counties at a time. Returning b - a puts the bigger
-  // share first. filter() already made a new array, so sorting it is safe
-  visibleCounties.sort(
-    (a, b) => b.seasonalUnits / b.totalUnits - a.seasonalUnits / a.totalUnits
-  )
+  // 6. CHOOSE HOW TO RANK
+  if (sortBy === 'share') {
+    // Highest seasonal share first
+    visibleCounties.sort(
+      (a, b) => b.seasonalUnits / b.totalUnits - a.seasonalUnits / a.totalUnits
+    )
+  } else {
+    // Highest median home value first.
+    // Counties with no value (null) count as 0, so they go to the bottom.
+    visibleCounties.sort((a, b) => (b.medianValue || 0) - (a.medianValue || 0))
+  }
 
   // 7. WHAT TO SHOW BELOW THE FILTERS
   let content
@@ -125,13 +132,13 @@ function App() {
     content = (
       <>
         <StatsSummary counties={stateCounties} selectedState={selectedState} year={year} />
-        <CountyList counties={visibleCounties} />
+        <CountyList counties={visibleCounties} sortBy={sortBy} />
       </>
     )
   }
   
   // 8. THE PAGE
-  // Everything between <Layout> and </Layout> is Layout's "children"
+  // Everything between <Layout> and </Layout> is the Explore view (as a prop called children)
   // Layout shows it only when the Explore view is active
   return (
     <Layout view={view} setView={setView}>
@@ -144,6 +151,7 @@ function App() {
         <YearFilter year={year} setYear={setYear} />
         <PriceFilter maxPrice={maxPrice} setMaxPrice={setMaxPrice} />
         <SearchBar search={search} setSearch={setSearch} />
+        <SortSelect sortBy={sortBy} setSortBy={setSortBy} />
       </section>
 
       {content}

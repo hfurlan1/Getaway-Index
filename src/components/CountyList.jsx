@@ -3,11 +3,12 @@
 
 // Props:
 // - counties: the counties to show, already filtered and sorted by App
+// - sortBy: ranks the counties by median home value or seasonal share
 
 import CountyRow from './CountyRow'
 import StatusMessage from './StatusMessage'
 
-function CountyList({ counties }) {
+function CountyList({ counties, sortBy }) {
     // Empty state: nothing matched the search or the price limit
     if (counties.length === 0) {
         return <StatusMessage text="No counties match your filters." />
@@ -15,7 +16,9 @@ function CountyList({ counties }) {
 
     return (
         <section>
-            <h2>Counties ranked by seasonal share</h2>
+      <h2>
+        Counties ranked by {sortBy === 'share' ? 'seasonal share' : 'median home value'}
+      </h2>
             {/* <ol> is an ordered (numbered) list.
             map() gives us each county and its index (0, 1, 2, ...)
             so rank = index + 1. County names are unique inside one state,
